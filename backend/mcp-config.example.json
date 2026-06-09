@@ -1,0 +1,15 @@
+{
+  "_说明": "把本文件内容复制到 Claude Code 的 .mcp.json（项目级）或用 `claude mcp add` 注册。请按你的机器路径修改 command/args。",
+  "mcpServers": {
+    "knowledge-base": {
+      "command": "C:\\Users\\Harrishao\\Desktop\\repository\\一个知识库调用skill\\backend\\.venv\\Scripts\\python.exe",
+      "args": [
+        "C:\\Users\\Harrishao\\Desktop\\repository\\一个知识库调用skill\\backend\\mcp_server.py"
+      ],
+      "env": {
+        "PYTHONIOENCODING": "utf-8",
+        "HF_HUB_DISABLE_SYMLINKS_WARNING": "1"
+      }
+    }
+  }
+}

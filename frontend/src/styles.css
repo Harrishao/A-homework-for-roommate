@@ -1,0 +1,297 @@
+/* 配色：Claude Light（暖白 + 赤陶强调） */
+:root {
+  --bg: #faf9f6;
+  --card-bg: #f0ece6;
+  --accent: #d97756;
+  --accent-hover: #c4633f;
+  --text: #2d2420;
+  --text-dim: #8a7d74;
+  --border: #e0d8cf;
+  --on: #5a9e6f;
+  --off: #c4726b;
+  --btn: #ede8e0;
+  --log-bg: #f5f2ed;
+  --tag-bg: #f0e6da;
+  --badge-on-bg: #e6f0e8;
+  --badge-off-bg: #f5e6e4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", -apple-system,
+    "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px 20px 48px;
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 22px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--accent);
+}
+.header h1 {
+  font-size: 23px;
+  margin: 0;
+  letter-spacing: 1px;
+  color: var(--text);
+}
+.header .sub {
+  color: var(--text-dim);
+  font-size: 13px;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+@media (max-width: 880px) {
+  .columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 18px 20px;
+  box-shadow: 0 2px 12px rgba(45, 36, 32, 0.04);
+}
+.panel h2 {
+  margin: 0 0 14px;
+  font-size: 16px;
+  color: var(--text);
+}
+
+input,
+textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 11px;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  background: var(--bg);
+  color: var(--text);
+}
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-dim);
+}
+input:focus,
+textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(217, 119, 86, 0.12);
+}
+textarea {
+  resize: vertical;
+}
+
+.editor {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+button {
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.15s, opacity 0.15s;
+}
+button:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+button.ghost {
+  background: var(--btn);
+  color: var(--text);
+}
+button.ghost:hover:not(:disabled) {
+  background: var(--tag-bg);
+}
+button.ghost.danger {
+  background: var(--badge-off-bg);
+  color: var(--off);
+}
+
+.upload {
+  background: var(--btn);
+  color: var(--text);
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.upload:hover {
+  background: var(--tag-bg);
+}
+
+.msg {
+  font-size: 13px;
+  color: var(--accent);
+  background: var(--tag-bg);
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+.msg.error,
+.error {
+  color: var(--off);
+  background: var(--badge-off-bg);
+}
+
+.doclist {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.doclist li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: var(--bg);
+}
+.doclist li.empty {
+  justify-content: center;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+.doc-title {
+  font-weight: 600;
+  color: var(--text);
+}
+.doc-meta {
+  color: var(--text-dim);
+  font-size: 12px;
+  margin-left: 8px;
+}
+.doc-preview {
+  margin: 6px 0 0;
+  color: var(--text-dim);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.doc-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.doc-actions button {
+  padding: 4px 12px;
+  font-size: 13px;
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+.pager button {
+  background: var(--btn);
+  color: var(--text);
+  padding: 5px 12px;
+}
+.pager button:hover:not(:disabled) {
+  background: var(--tag-bg);
+}
+
+.searchbar {
+  display: flex;
+  gap: 10px;
+}
+.searchbar input {
+  flex: 1;
+}
+.examples {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0;
+}
+.chip {
+  background: var(--tag-bg);
+  color: var(--accent);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+.chip:hover {
+  background: #e8dccb;
+}
+
+.hits {
+  font-size: 13px;
+  color: var(--text-dim);
+  margin: 6px 0 10px;
+}
+.hit-chip {
+  display: inline-block;
+  background: var(--badge-on-bg);
+  color: var(--on);
+  border-radius: 6px;
+  padding: 2px 8px;
+  margin-left: 6px;
+  font-size: 12px;
+}
+
+.stream {
+  margin: 8px 0 0;
+  min-height: 220px;
+  background: var(--log-bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  font-size: 14px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+}
+.caret {
+  color: var(--accent);
+  font-weight: bold;
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
